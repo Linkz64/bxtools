@@ -1,5 +1,6 @@
 import os
 import json
+import uuid
 import bpy
 
 from bpy.types import Object
@@ -102,6 +103,21 @@ def export_patches(bxt: Bxt, indent: int) -> None | tuple:
 
 		if new_entry is None:
 			return None
+
+	names = [entry["PatchName"] for entry in new_json['Patches']]
+	has_duplicates = False
+
+	for i, entry in enumerate(new_json['Patches']):
+		name = names[i]
+
+		if names.count(name) > 1:
+			has_duplicates = True
+
+			new_name = f"{name}_{uuid.uuid4().hex[:8]}"
+
+			new_json['Patches'][i]["PatchName"] = new_name
+
+			print(name, "->", new_name)
 
 
 	with open(json_export_path, 'w') as f:
