@@ -2,50 +2,30 @@ import os
 import json
 import bpy
 
-
+from bxtools.general.bx_utils import (Bxt, natural_key)
 
 def export_instances(bxt: Bxt, indent: int) -> None | tuple:
+	to_export = []
+	new_json = {"Instances": []}
+
+	io = bpy.context.scene.ssx2_WorldImportExportProps
+
 	instances_collection = bpy.data.collections.get("Instances")
 
 	if instances_collection is None:
-		self.report({'ERROR'}, "'Instances' collection not found")
-		return {'CANCELLED'}
+		bxt.error("'Instances' collection not found")
+		return None
 
 	json_export_path = os.path.abspath(bpy.path.abspath(io.exportFolderPath)) + '/Instances.json'
 
-	#instance_objects = instances_collection.all_objects
-	# instance_objects = []
-
-
-	if not io.exportInstancesOverride:
-		json_data = {
-			"Instances": []
-		}
-	else:
+	if io.exportInstancesOverride:
 		with open(json_export_path, 'r') as f:
-			json_data = json.load(f)
-
-
-	# skip_keys = [
-	# 	"InstanceName",
-	# 	"Location",
-	# 	"Rotation",
-	# 	"Scale"]
+			new_json = json.load(f)
 
 	to_export = [obj for obj in instances_collection.all_objects if obj.ssx2_EmptyMode == 'INSTANCE']
 	to_export = sorted(to_export, key=lambda obj: (natural_key(obj.name), obj))
-	# to_export = sorted(to_export, key=lambda obj: obj['index'])
 
 	for i, obj in enumerate(to_export):
-		# if obj.instance_type == 'COLLECTION':
-
-		# json_entry = {}
-
-		# for key in obj.keys():
-		# 	if key in skip_keys:
-		# 		continue
-		# 	json_entry[key] = obj[key]
-
 		prev_rotation_mode = obj.rotation_mode
 
 		obj.rotation_mode = 'QUATERNION'
@@ -53,8 +33,7 @@ def export_instances(bxt: Bxt, indent: int) -> None | tuple:
 
 		json_entry = {
 			'InstanceName': obj.name,
-			'Location': (obj.location * 100).to_tuple(),
-			# 'Rotation': [q[1], q[2], q[3], q[0]],
+			'Location': (obj.location * 100).to_tuple(), # WorldScale
 			'Rotation': [q[1], q[2], q[3], q[0]],
 			'Scale': obj.scale.to_tuple(),
 			'LightVector1': obj['LightVector1'].to_list(),
@@ -98,22 +77,21 @@ def export_instances(bxt: Bxt, indent: int) -> None | tuple:
 		}
 
 		if not io.exportInstancesOverride:
-			json_data["Instances"].append(json_entry)
+			new_json["Instances"].append(json_entry)
 
 		else:
-			for j, inst in enumerate(json_data['Instances']):
+			for j, inst in enumerate(new_json['Instances']):
 
-				le_name = inst['InstanceName']
+				name = inst['InstanceName']
 
-				if le_name == json_entry['InstanceName']:
-					json_data["Instances"][j] = json_entry
+				if name == json_entry['InstanceName']:
+					new_json["Instances"][j] = json_entry
 					break
 		
 		obj.rotation_mode = prev_rotation_mode
 
 
 	with open(json_export_path, 'w') as f:
-		if do_json_indend:
-			json.dump(json_data, f, indent=2)
-		else:
-			json.dump(json_data, f, separators=(',', ':'))
+		json.dump(new_json, f, separators=(',', ':'), indent=indent)
+
+	return ()
