@@ -2384,6 +2384,10 @@ class SSX2_OP_WorldExport(Operator):
 
 
 	def execute(self, context):
+		indent = 2
+
+		bxt = Bxt(self)
+
 		time_export_star = time.time()
 
 		io = bpy.context.scene.ssx2_WorldImportExportProps
@@ -2392,22 +2396,22 @@ class SSX2_OP_WorldExport(Operator):
 		export_folder = bpy.path.abspath(io.exportFolderPath)
 
 		if len(export_folder) == 0:
-			self.report({'ERROR'}, "'Export Folder' property is empty")
+			bxt.error("'Export Folder' property is empty")
 			return {"CANCELLED"}
 
 		if not os.path.isdir(export_folder):
-			self.report({'ERROR'}, "The chosen 'Export Folder' doesn't exist")
+			bxt.error("The chosen 'Export Folder' doesn't exist")
 			return {"CANCELLED"}
 
 		if io.exportAutoBuild:
 			multitool_path = bpy.context.preferences.addons['bxtools'].preferences.multitool_path
 
 			if len(multitool_path) == 0:
-				self.report({'ERROR'}, "'Multitool Executable' property is empty. Choose the exe path first")
+				bxt.error("'Multitool Executable' property is empty. Choose the exe path first")
 				return {"CANCELLED"}
 
 			if not os.path.isfile(bpy.path.abspath(multitool_path)):
-				self.report({'ERROR'}, "The chosen Multitool path doesn't exist")
+				bxt.error("The chosen Multitool path doesn't exist")
 				return {"CANCELLED"}
 
 		do_json_indend = True
@@ -2419,11 +2423,6 @@ class SSX2_OP_WorldExport(Operator):
 			patch_segments = 0, # todo
 		)
 
-		
-
-
-		bxt = Bxt(self)
-		indent = 2
 
 		if io.exportInstances:
 			print("Exporting Model Instances")
@@ -2454,20 +2453,14 @@ class SSX2_OP_WorldExport(Operator):
 				return {'CANCELLED'}
 
 
-
-
-
 		if io.exportAutoBuild:
-			# subprocess_run(
-			# 	[multitool_path, "trickylevel", "trickybuild", export_folder], 
-			# 	capture_output=False
-			# )
 			Popen(
 				[multitool_path, "trickylevel", "trickybuild", export_folder]
 			)
 
+
 		print("Time taken:", time.time() - time_export_star, "seconds")
-		self.report({'INFO'}, "Exported")
+		bxt.info("Exported")
 		return {'FINISHED'}
 
 class SSX2_OP_SelectModel(Operator):
