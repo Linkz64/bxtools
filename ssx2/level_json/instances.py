@@ -5,8 +5,6 @@ import bpy
 
 
 def export_instances(bxt: Bxt, indent: int) -> None | tuple:
-	print("Exporting Model Instances")
-
 	instances_collection = bpy.data.collections.get("Instances")
 
 	if instances_collection is None:

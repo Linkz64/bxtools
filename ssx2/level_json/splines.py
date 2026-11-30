@@ -5,8 +5,6 @@ import bpy
 from bxtools.general.bx_utils import (Bxt, calc_coefficients)
 
 def export_splines(bxt: Bxt, indent: int) -> None | tuple:
-	print("Exporting Splines")
-
 	new_json = {}
 	curve_objects = []
 	final_splines = []

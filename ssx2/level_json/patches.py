@@ -15,8 +15,6 @@ from bxtools.general.bx_utils import (
 from bxtools.ssx2.ssx2_constants import (patch_known_uvs, patch_tex_map_equiv_uvs)
 
 def export_patches(bxt: Bxt, indent: int) -> None | tuple:
-	print("Exporting Patches")
-
 	# TODO: decide on what to do with cages and non 4x4 patches
 	# when it comes to lightmapping
 

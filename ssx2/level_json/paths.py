@@ -5,8 +5,6 @@ import bpy
 from bxtools.general.bx_utils import (Bxt, adjust_path_points_linear)
 
 def export_paths(bxt: Bxt, indent: int) -> None | tuple:
-	print("Exporting Paths")
-
 	io = bpy.context.scene.ssx2_WorldImportExportProps
 
 	if io.exportPathsGeneral:

@@ -2426,24 +2426,28 @@ class SSX2_OP_WorldExport(Operator):
 		indent = 2
 
 		if io.exportInstances:
+			print("Exporting Model Instances")
 			export = export_instances(bxt, indent)
 
 			if export is None:
 				return {'CANCELLED'}
 
 		if io.exportPathsGeneral or io.exportPathsShowoff:
+			print("Exporting Paths")
 			export = export_paths(bxt, indent)
 
 			if export is None:
 				return {'CANCELLED'}
 
 		if io.exportSplines:
+			print("Exporting Splines")
 			export = export_splines(bxt, indent)
 
 			if export is None:
 				return {'CANCELLED'}
 
 		if io.exportPatches:
+			print("Exporting Patches")
 			export = export_patches(bxt, indent)
 
 			if export is None:
