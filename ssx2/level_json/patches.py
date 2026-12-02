@@ -11,6 +11,8 @@ from bxtools.general.bx_utils import (
 	get_custom_prop_vec4,
 	bezier_to_raw,
 	segment_spline,
+	fix_uvs_u,
+	fix_uvs_v,
 )
 from bxtools.ssx2.ssx2_constants import (patch_known_uvs, patch_tex_map_equiv_uvs)
 
