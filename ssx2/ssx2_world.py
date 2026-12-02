@@ -2376,9 +2376,7 @@ class SSX2_OP_WorldExport(Operator):
 		indent = 2
 
 		bxt = Bxt(self)
-
-		time_export_star = time.time()
-
+		time_export_start = time.time()
 		io = bpy.context.scene.ssx2_WorldImportExportProps
 		scale = bpy.context.scene.bx_WorldScale
 
@@ -2449,7 +2447,7 @@ class SSX2_OP_WorldExport(Operator):
 			)
 
 
-		print("Time taken:", time.time() - time_export_star, "seconds")
+		print("Time taken:", time.time() - time_export_start, "seconds")
 		bxt.info("Exported")
 		return {'FINISHED'}
 
