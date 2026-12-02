@@ -744,20 +744,6 @@ class SSX2_OP_WorldImport(Operator):
 	bl_description = "Import world"
 	bl_options = {'REGISTER', 'UNDO'}
 
-	@classmethod
-	def poll(self, context):
-		s = context.scene
-		io = s.ssx2_WorldImportExportProps
-		return (\
-			io.importPatches or \
-			io.importSplines or \
-			io.importPaths or \
-			io.importModels or \
-			io.importLights \
-			) and \
-			(s.bx_PlatformChoice == 'XBX' or s.bx_PlatformChoice == 'NGC' or\
-			s.bx_PlatformChoice == 'PS2' or s.bx_PlatformChoice == 'ICE')
-
 	def __init__(self, *args, **kwargs):
 		super().__init__(*args, **kwargs)
 		self.json_patches = []
@@ -2331,8 +2317,19 @@ class SSX2_OP_WorldImport(Operator):
 
 
 	def execute(self, context):
-		
+		bxt = Bxt(self)
 		import_time_start = time.time()
+		io = bpy.context.scene.ssx2_WorldImportExportProps
+
+		if not (
+			io.importPatches or \
+			io.importSplines or \
+			io.importPaths or \
+			io.importModels or \
+			io.importLights \
+		):
+			bxt.warn("Nothing chosen to import")
+			return {"CANCELLED"}
 
 		if bpy.context.mode != 'OBJECT':
 			bpy.ops.object.mode_set(mode='OBJECT', toggle=False)
