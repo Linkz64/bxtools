@@ -2411,17 +2411,8 @@ class SSX2_OP_WorldExport(Operator):
 				return {"CANCELLED"}
 
 			if not os.path.isfile(bpy.path.abspath(multitool_path)):
-				bxt.error("The chosen Multitool path doesn't exist")
+				bxt.error("The chosen Multitool path doesn't exist " + bpy.path.abspath(multitool_path))
 				return {"CANCELLED"}
-
-		do_json_indend = True
-		export_counts = dict(
-			paths_general = 0, # todo
-			paths_showoff = 0, # todo
-			splines = 0, # incomplete
-			patch_objects = 0, # todo
-			patch_segments = 0, # todo
-		)
 
 
 		if io.exportInstances:
