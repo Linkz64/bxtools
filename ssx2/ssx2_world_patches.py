@@ -2344,23 +2344,40 @@ class SSX2_OP_CopyPatchUVsToSelected(bpy.types.Operator):
 		patch_props = active_object.ssx2_PatchProps
 
 		texMapPreset = patch_props.texMapPreset
-		useManualUVs = patch_props.useManualUV
 		manualUV0 = patch_props.manualUV0
 		manualUV1 = patch_props.manualUV1
 		manualUV2 = patch_props.manualUV2
 		manualUV3 = patch_props.manualUV3
 
-		for obj in selected_objects:
-			if ((obj.type == 'SURFACE' or 
-			obj.ssx2_PatchProps.isControlGrid or 
-			obj.ssx2_CurveMode == 'CAGE')):
-				obj.ssx2_PatchProps.texMapPreset = texMapPreset # <- order matters because texMapPreset has update()
-				obj.ssx2_PatchProps.useManualUV = useManualUVs
-				obj.ssx2_PatchProps.manualUV0 = manualUV0
-				obj.ssx2_PatchProps.manualUV1 = manualUV1
-				obj.ssx2_PatchProps.manualUV2 = manualUV2
-				obj.ssx2_PatchProps.manualUV3 = manualUV3
+		if patch_props.useManualUV:
+			for obj in selected_objects:
+				if (
+					obj.type == 'SURFACE' or 
+					obj.ssx2_PatchProps.isControlGrid or 
+					obj.ssx2_CurveMode == 'CAGE'
+				):
+					if obj == active_object:
+						continue
 
+					obj.ssx2_PatchProps.useManualUV = True
+					obj.ssx2_PatchProps.manualUV0 = manualUV0
+					obj.ssx2_PatchProps.manualUV1 = manualUV1
+					obj.ssx2_PatchProps.manualUV2 = manualUV2
+					obj.ssx2_PatchProps.manualUV3 = manualUV3
+
+		else:
+			for obj in selected_objects:
+				if (
+					obj.type == 'SURFACE' or 
+					obj.ssx2_PatchProps.isControlGrid or 
+					obj.ssx2_CurveMode == 'CAGE'
+				):
+					if obj == active_object:
+						continue
+
+					obj.ssx2_PatchProps.texMapPreset = texMapPreset
+					obj.ssx2_PatchProps.useManualUV = False
+				
 		return {'FINISHED'}
 
 class SSX2_OP_MergePatches(bpy.types.Operator):
