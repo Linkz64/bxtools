@@ -2372,17 +2372,6 @@ class SSX2_OP_WorldExport(Operator):
 	bl_label = "Export"
 	bl_description = "Export world"
 
-	@classmethod
-	def poll(self, context):
-		io = context.scene.ssx2_WorldImportExportProps
-		return \
-			io.exportPatches or \
-			io.exportSplines or \
-			io.exportPathsGeneral or \
-			io.exportPathsShowoff or \
-			io.exportInstances
-
-
 	def execute(self, context):
 		indent = 2
 
@@ -2392,6 +2381,16 @@ class SSX2_OP_WorldExport(Operator):
 
 		io = bpy.context.scene.ssx2_WorldImportExportProps
 		scale = bpy.context.scene.bx_WorldScale
+
+		if not (
+			io.exportPatches or \
+			io.exportSplines or \
+			io.exportPathsGeneral or \
+			io.exportPathsShowoff or \
+			io.exportInstances
+		):
+			bxt.warn("Nothing chosen to export")
+			return {"CANCELLED"}
 
 		export_folder = bpy.path.abspath(io.exportFolderPath)
 
